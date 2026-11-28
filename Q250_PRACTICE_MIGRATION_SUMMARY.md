@@ -1,8 +1,8 @@
 # Q250 Practice migration summary
 
 - Source questions: 250
-- Schema-valid private Editor drafts: 214
-- Deferred for explicit contract work: 36
+- Schema-valid private Editor drafts: 250
+- Deferred for explicit contract work: 0
 - Publication performed: no
 - Production data changed: no
 - Deterministic identity: content IDs and nested IDs derive from the stable legacy question ID

@@ -19,6 +19,7 @@ export const practiceResultTypeSchema = z.enum([
 export const practiceAdapterFamilySchema = z.enum([
   'return-value', 'mutated-argument', 'valid-prefix-mutation', 'linked-structure', 'tree-structure', 'graph-structure',
   'stateful-object', 'semantic-collection', 'quad-tree-structure',
+  'judge-callback', 'opaque-sequence',
 ])
 
 export const practiceSemanticValidatorIdSchema = z.enum([
@@ -107,8 +108,16 @@ const functionExecutionSchema = z.object({
     z.object({ kind: z.literal('return-value') }).strict(),
     z.object({ kind: z.literal('mutated-argument'), argumentIndex: z.number().int().nonnegative() }).strict(),
   ]),
+  adapterConfig: z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('comparison-oracle'), callbackName: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/), targetArgumentIndex: z.number().int().nonnegative(), maxInvocations: z.number().int().positive().max(10_000) }).strict(),
+    z.object({ kind: z.literal('opaque-sequence'), wrapperType: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/), backingArgumentIndex: z.number().int().nonnegative(), getMethod: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/), lengthMethod: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/), maxInvocations: z.number().int().positive().max(10_000) }).strict(),
+  ]).optional(),
 }).strict().superRefine((value, context) => {
   if (value.resultSource.kind === 'mutated-argument' && value.resultSource.argumentIndex >= value.arguments.length) context.addIssue({ code: 'custom', path: ['resultSource', 'argumentIndex'], message: 'Mutation target must reference a declared argument' })
+  if (value.adapterFamily === 'judge-callback' && value.adapterConfig?.kind !== 'comparison-oracle') context.addIssue({ code: 'custom', path: ['adapterConfig'], message: 'Judge callback adapter requires comparison-oracle configuration' })
+  if (value.adapterFamily === 'opaque-sequence' && value.adapterConfig?.kind !== 'opaque-sequence') context.addIssue({ code: 'custom', path: ['adapterConfig'], message: 'Opaque sequence adapter requires opaque-sequence configuration' })
+  if (value.adapterConfig?.kind === 'comparison-oracle' && value.adapterConfig.targetArgumentIndex >= value.arguments.length) context.addIssue({ code: 'custom', path: ['adapterConfig', 'targetArgumentIndex'], message: 'Judge target must reference a declared argument' })
+  if (value.adapterConfig?.kind === 'opaque-sequence' && value.adapterConfig.backingArgumentIndex >= value.arguments.length) context.addIssue({ code: 'custom', path: ['adapterConfig', 'backingArgumentIndex'], message: 'Opaque sequence backing value must reference a declared argument' })
 })
 const statefulExecutionSchema = z.object({
   mode: z.literal('stateful'), serialization: z.literal('canonical-json-v1'), objectType: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/),

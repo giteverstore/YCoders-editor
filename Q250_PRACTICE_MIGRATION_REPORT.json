@@ -3,8 +3,8 @@
   "destructive": false,
   "autoPublished": false,
   "total": 250,
-  "migrated": 214,
-  "deferred": 36,
+  "migrated": 250,
+  "deferred": 0,
   "artifact": "C:\\Work\\YCoders-editor-release\\Q250_PRACTICE_DRAFTS.json",
   "rows": [
     {
@@ -2628,20 +2628,20 @@
     },
     {
       "questionId": "NC250-159",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "integer-matrix",
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-160",
@@ -2661,54 +2661,53 @@
     },
     {
       "questionId": "NC250-161",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-unique-integers"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-162",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-163",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-164",
@@ -2831,20 +2830,20 @@
     },
     {
       "questionId": "NC250-171",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-172",
@@ -2865,37 +2864,38 @@
     },
     {
       "questionId": "NC250-173",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-174",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-175",
@@ -3044,20 +3044,20 @@
     },
     {
       "questionId": "NC250-184",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-185",
@@ -3128,20 +3128,20 @@
     },
     {
       "questionId": "NC250-189",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-190",
@@ -3331,20 +3331,19 @@
     },
     {
       "questionId": "NC250-201",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-202",
@@ -3384,37 +3383,39 @@
     },
     {
       "questionId": "NC250-204",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix",
+        "integer"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-205",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer",
+        "integer-array",
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-206",
@@ -3434,20 +3435,21 @@
     },
     {
       "questionId": "NC250-207",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "combination-set"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-208",
@@ -3468,88 +3470,87 @@
     },
     {
       "questionId": "NC250-209",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-210",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-211",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-212",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string-array"
+      ],
+      "resultType": "string-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-strings"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-213",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-214",
@@ -3761,292 +3762,279 @@
     },
     {
       "questionId": "NC250-226",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-227",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-228",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-229",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-230",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-231",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-232",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-233",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-234",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-235",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-236",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-237",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-238",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-239",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "integer",
+        "integer"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-240",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-241",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-242",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     },
     {
       "questionId": "NC250-243",
@@ -4165,20 +4153,20 @@
     },
     {
       "questionId": "NC250-250",
-      "status": "deferred",
-      "proposedExecutionMode": null,
-      "argumentTypes": [],
-      "resultType": null,
-      "comparator": null,
-      "confidence": "none",
-      "mappingSource": "No accepted learner function/stateful contract",
-      "deterministic": false,
-      "manualReviewRequired": true,
-      "reasonUnsupported": "No accepted function or stateful execution definition",
-      "missingCapability": "Declarative execution mapping for this question family",
-      "missingValidatorFamily": null,
-      "likelyContractExtension": "unknown",
-      "intentionallyDeferred": true
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
     }
   ]
 }

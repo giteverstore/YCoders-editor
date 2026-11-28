@@ -18,6 +18,15 @@ describe('Practice execution contract', () => {
     expect(practiceExecutionContractSchema.safeParse({ mode: 'judge', serialization: 'canonical-json-v1' }).success).toBe(false)
   })
 
+  it.each([
+    ['judge-callback', { kind: 'comparison-oracle', callbackName: 'guess', targetArgumentIndex: 1, maxInvocations: 64 }],
+    ['opaque-sequence', { kind: 'opaque-sequence', wrapperType: 'MountainArray', backingArgumentIndex: 1, getMethod: 'get', lengthMethod: 'length', maxInvocations: 128 }],
+  ] as const)('validates the reusable %s adapter configuration', (adapterFamily, adapterConfig) => {
+    const execution = { mode: 'function', serialization: 'canonical-json-v1', entrypoint: 'solve', adapterFamily, arguments: [{ name: 'value', type: 'integer', nullable: false }, { name: 'judgeData', type: adapterFamily === 'opaque-sequence' ? 'integer-array' : 'integer', nullable: false }], result: { type: 'integer', nullable: false, ordering: 'ordered' }, resultSource: { kind: 'return-value' }, adapterConfig }
+    expect(practiceExecutionContractSchema.safeParse(execution).success).toBe(true)
+    expect(practiceExecutionContractSchema.safeParse({ ...execution, adapterConfig: undefined }).success).toBe(false)
+  })
+
   it('defines only inventoried argument and result types', () => {
     expect(practiceArgumentTypeSchema.options).toContain('operation-rows')
     expect(practiceArgumentTypeSchema.options).toContain('tree-node-reference')
