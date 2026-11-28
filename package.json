@@ -14,6 +14,8 @@
     "emulators:test": "firebase emulators:exec --project demo-ycoders-editor-v2 --only auth,firestore,storage \"npm run test:emulator\"",
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview"
+    ,"migrate:q250-practice": "node scripts/migrate-q250-practice.mjs"
+    ,"import:q250-practice": "node scripts/import-q250-practice.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

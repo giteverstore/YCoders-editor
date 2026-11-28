@@ -1,0 +1,4184 @@
+{
+  "generatedBy": "migrate:q250-practice-v1",
+  "destructive": false,
+  "autoPublished": false,
+  "total": 250,
+  "migrated": 214,
+  "deferred": 36,
+  "artifact": "C:\\Work\\YCoders-editor-release\\Q250_PRACTICE_DRAFTS.json",
+  "rows": [
+    {
+      "questionId": "BLIND150-001",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-002",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-003",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "two-sum-pair"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-004",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array"
+      ],
+      "resultType": "string-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "anagram-groups"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-005",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "top-k"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-006",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array"
+      ],
+      "resultType": "string-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-007",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-008",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-matrix"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-009",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-010",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-011",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-012",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "triplet-set"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-013",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-014",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-015",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-016",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-017",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-018",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-019",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-020",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-021",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-022",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-023",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-024",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-025",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-array",
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-026",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-027",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-028",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix",
+        "integer"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-029",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-030",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-031",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-032",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "string-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-033",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer-array"
+      ],
+      "resultType": "number",
+      "comparator": {
+        "kind": "numeric-tolerance",
+        "tolerance": 1e-9
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-034",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-035",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list",
+        "linked-list"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-036",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "cyclic-linked-list",
+        "cycle-position"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-037",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-038",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-039",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "random-linked-list"
+      ],
+      "resultType": "random-linked-list",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-040",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list",
+        "linked-list"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-041",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-042",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "integer",
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-043",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-044",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-045",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "level-order-tree"
+      ],
+      "resultType": "level-order-tree",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-046",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-047",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-048",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-049",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree",
+        "binary-tree"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-050",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree",
+        "binary-tree"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-051",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "bst",
+        "tree-node-reference",
+        "tree-node-reference"
+      ],
+      "resultType": "returned-node",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-052",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-053",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-054",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-055",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "bst"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-056",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "bst",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-057",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer-array"
+      ],
+      "resultType": "level-order-tree",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-058",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-059",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "level-order-tree",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-060",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "integer",
+        "integer-array",
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-061",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-062",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix",
+        "integer"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "closest-points"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-063",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-064",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-065",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-066",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "number-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-067",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-nested"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-068",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-nested"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-069",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "combination-set"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-070",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "ordered-integer-rows"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-071",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-nested"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-072",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "string-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-strings"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-073",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-matrix",
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-074",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "string-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "ordered-string-rows"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-075",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "string-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-strings"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-076",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "string-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "ordered-string-rows"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-077",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-078",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-079",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-matrix",
+        "string-array"
+      ],
+      "resultType": "string-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-strings"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-080",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-081",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-082",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "adjacency-list"
+      ],
+      "resultType": "adjacency-list",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "graph-adjacency"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-083",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-084",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-085",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "coordinate-set"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-086",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-matrix"
+      ],
+      "resultType": "string-matrix",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-087",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-088",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "course-order"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-089",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-090",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-091",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-092",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string",
+        "string-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-093",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix",
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-094",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-matrix"
+      ],
+      "resultType": "string-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-095",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-096",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-097",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "alien-order"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-098",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix",
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-099",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-100",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-101",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-102",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-103",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "longest-palindrome"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-104",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-105",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-106",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-107",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-108",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-109",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-110",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-111",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-112",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-113",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-114",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-115",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-116",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string",
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-117",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-118",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-119",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-120",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-121",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-122",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-123",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-124",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-125",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-126",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-127",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix",
+        "integer-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-128",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-129",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-130",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix",
+        "integer-array"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-131",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "interval-set"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-132",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-133",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-134",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-135",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix",
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-136",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-137",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-138",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-139",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-140",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-141",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "number",
+        "integer"
+      ],
+      "resultType": "number",
+      "comparator": {
+        "kind": "numeric-tolerance",
+        "tolerance": 1e-9
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-142",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-143",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-144",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-145",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-146",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-147",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-148",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-149",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "BLIND150-150",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-151",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-152",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-153",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-154",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-155",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-156",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-157",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-158",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-159",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-160",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-161",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-162",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-163",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-164",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array"
+      ],
+      "resultType": "string-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-165",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-166",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-167",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer",
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-168",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-169",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "quadruplet-set"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-170",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-171",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-172",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-173",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-174",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-175",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-176",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-177",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-178",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-179",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-180",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-181",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-182",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-183",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-184",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-185",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-186",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-187",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-188",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-189",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-190",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list",
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-191",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "integer",
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-192",
+      "status": "supported",
+      "proposedExecutionMode": "stateful",
+      "argumentTypes": [
+        "integer",
+        "operation-rows"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-193",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-194",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-195",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-196",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "bst",
+        "integer"
+      ],
+      "resultType": "level-order-tree",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "bst-values"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-197",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "bst",
+        "integer"
+      ],
+      "resultType": "level-order-tree",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "bst-values"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-198",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "quad-tree",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "quad-tree"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-199",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-200",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "binary-tree",
+        "integer"
+      ],
+      "resultType": "level-order-tree",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-201",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-202",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "reorganized-string"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-203",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "happy-string"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-204",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-205",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-206",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-207",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-208",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "permutation-set"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-209",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-210",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-211",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-212",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-213",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-214",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-215",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array",
+        "string"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-216",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-217",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-array",
+        "string"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-218",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix",
+        "integer-matrix"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-219",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-matrix"
+      ],
+      "resultType": "string-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "account-set"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-220",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string-matrix",
+        "number-array",
+        "string-matrix"
+      ],
+      "resultType": "number-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "finite-ratios"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-221",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "unordered-unique-integers"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-222",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-223",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "edge-groups"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-224",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer-matrix",
+        "integer-matrix"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "semantic",
+        "validatorId": "condition-matrix"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-225",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-array"
+      ],
+      "resultType": "boolean",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-226",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-227",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-228",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-229",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-230",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-231",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-232",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-233",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-234",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-235",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-236",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-237",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-238",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-239",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-240",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-241",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-242",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    },
+    {
+      "questionId": "NC250-243",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-244",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-245",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "linked-list"
+      ],
+      "resultType": "integer-array",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-246",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer-matrix"
+      ],
+      "resultType": "integer-matrix",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-247",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-248",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "string",
+        "string"
+      ],
+      "resultType": "string",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-249",
+      "status": "supported",
+      "proposedExecutionMode": "function",
+      "argumentTypes": [
+        "integer",
+        "integer"
+      ],
+      "resultType": "integer",
+      "comparator": {
+        "kind": "json-equivalent"
+      },
+      "confidence": "high",
+      "mappingSource": "Existing accepted browser execution contract and public fixtures",
+      "deterministic": true,
+      "manualReviewRequired": true
+    },
+    {
+      "questionId": "NC250-250",
+      "status": "deferred",
+      "proposedExecutionMode": null,
+      "argumentTypes": [],
+      "resultType": null,
+      "comparator": null,
+      "confidence": "none",
+      "mappingSource": "No accepted learner function/stateful contract",
+      "deterministic": false,
+      "manualReviewRequired": true,
+      "reasonUnsupported": "No accepted function or stateful execution definition",
+      "missingCapability": "Declarative execution mapping for this question family",
+      "missingValidatorFamily": null,
+      "likelyContractExtension": "unknown",
+      "intentionallyDeferred": true
+    }
+  ]
+}
