@@ -35,7 +35,7 @@ export class FirestoreCourseDraftRepository implements CloudDraftRepository {
   }
 
   async list(contentType: ContentType = 'course'): Promise<CloudDraftSummary[]> {
-    try { const snapshot = await this.firestore.collection(V2_DRAFT_COLLECTION).where('contentType', '==', contentType).orderBy('updatedAt', 'desc').limit(100).get(); return snapshot.docs.map((item) => { const record = toRecord(item.data() as StoredDraft); const { document, ...summary } = record; return { ...summary, title: document.title, slug: document.slug } }) }
+    try { const snapshot = await this.firestore.collection(V2_DRAFT_COLLECTION).where('contentType', '==', contentType).orderBy('updatedAt', 'desc').get(); return snapshot.docs.map((item) => { const record = toRecord(item.data() as StoredDraft); const { document, ...summary } = record; return { ...summary, title: document.title, slug: document.slug } }) }
     catch { throw new CloudRepositoryError('Cloud draft storage is unavailable', 'unavailable') }
   }
 

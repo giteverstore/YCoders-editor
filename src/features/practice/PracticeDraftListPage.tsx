@@ -1,4 +1,4 @@
-import { BookCopy, BookOpen, CloudUpload, Download, Pencil, Trash2, Upload } from 'lucide-react'
+import { BookCopy, BookOpen, CloudUpload, Download, Pencil, Send, Trash2, Upload } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/authContext'
@@ -12,27 +12,33 @@ import type { DraftRepository, DraftSummary } from '../../drafts/draft.types'
 import { practiceDraftRepository } from '../../drafts/indexedDbPracticeDraftRepository'
 import { transferLocalPracticeDrafts, type PracticeTransferResult } from '../../drafts/practiceDraftTransfer'
 import { importQ250Drafts, parsePracticeImportValue } from '../../q250PracticeImporter'
+import { PublicationApiClient } from '../../publication/publicationClient'
+import { bulkPublishPracticeDrafts, inspectQ250Cutover, type BulkPracticePublicationResult } from '../../publication/bulkPracticePublication'
 
 export function PracticeDraftListPage() {
   const [source, setSource] = useState<'cloud' | 'local'>('cloud')
   const auth = useAuth()
   const cloud = useMemo(() => new CloudPracticeDraftRepository(new V2DraftApiClient(auth.getIdToken)), [auth.getIdToken])
+  const publications = useMemo(() => new PublicationApiClient(auth.getIdToken), [auth.getIdToken])
   const canWriteCloud = Boolean(auth.role && hasPermission(auth.role, 'draft:write'))
+  const canPublish = Boolean(auth.role && hasPermission(auth.role, 'publication:publish'))
   return <section className="page-stack">
     <div className="page-heading"><div><p className="eyebrow">Structured problem authoring</p><h2>Practice</h2><p>Local and cloud questions are separate until explicitly transferred.</p></div></div>
     <div className="draft-source-tabs"><button className={source === 'cloud' ? 'active' : ''} onClick={() => setSource('cloud')}>Cloud Drafts</button><button className={source === 'local' ? 'active' : ''} onClick={() => setSource('local')}>Local Drafts</button></div>
     {source === 'cloud' && !cloudReadiness.enabled
       ? <div className="persistence-message conflict">{cloudReadiness.reason}</div>
-      : <PracticeList source={source} repository={source === 'cloud' ? cloud : practiceDraftRepository} cloud={cloud} canWrite={source === 'local' || canWriteCloud} canTransfer={cloudReadiness.enabled && canWriteCloud} canDelete={source === 'local' || Boolean(auth.role && hasPermission(auth.role, 'draft:delete'))} />}
+      : <PracticeList source={source} repository={source === 'cloud' ? cloud : practiceDraftRepository} cloud={cloud} publications={publications} canWrite={source === 'local' || canWriteCloud} canTransfer={cloudReadiness.enabled && canWriteCloud} canPublish={canPublish} canDelete={source === 'local' || Boolean(auth.role && hasPermission(auth.role, 'draft:delete'))} />}
   </section>
 }
 
-function PracticeList({ source, repository, cloud, canWrite, canTransfer, canDelete }: {
+function PracticeList({ source, repository, cloud, publications, canWrite, canTransfer, canPublish, canDelete }: {
   source: 'local' | 'cloud'
   repository: DraftRepository<PracticeDocument>
   cloud: DraftRepository<PracticeDocument>
+  publications: PublicationApiClient
   canWrite: boolean
   canTransfer: boolean
+  canPublish: boolean
   canDelete: boolean
 }) {
   const [items, setItems] = useState<DraftSummary[]>([])
@@ -41,6 +47,10 @@ function PracticeList({ source, repository, cloud, canWrite, canTransfer, canDel
   const [transferring, setTransferring] = useState(false)
   const [progress, setProgress] = useState<{ processed: number; total: number } | null>(null)
   const [transferResult, setTransferResult] = useState<PracticeTransferResult | null>(null)
+  const [publishing, setPublishing] = useState(false)
+  const [publishApply, setPublishApply] = useState(false)
+  const [publishProgress, setPublishProgress] = useState<{ processed: number; total: number } | null>(null)
+  const [publishResult, setPublishResult] = useState<BulkPracticePublicationResult | null>(null)
   const input = useRef<HTMLInputElement>(null)
 
   const refresh = async () => {
@@ -81,6 +91,18 @@ function PracticeList({ source, repository, cloud, canWrite, canTransfer, canDel
     }
   }
 
+  const bulkPublish = async (apply: boolean) => {
+    if (apply) {
+      const dryRun = publishResult
+      if (!dryRun?.dryRun || !inspectQ250Cutover(dryRun).canProceed) { setError('Run a successful Q250 bulk publish dry run before publishing.'); return }
+      if (!confirm(`Publish ${dryRun.counts.PUBLISHED} ready Cloud Practice drafts?\n\nThis creates immutable private publication versions. Existing immutable versions will not be modified or released publicly.`)) return
+    }
+    setPublishing(true); setPublishApply(apply); setPublishResult(null); setError(null); setPublishProgress({ processed: 0, total: items.length })
+    try { setPublishResult(await bulkPublishPracticeDrafts(cloud, publications, { apply, onProgress: ({ processed, total }) => setPublishProgress({ processed, total }) })) }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to inspect Practice publications') }
+    finally { setPublishing(false) }
+  }
+
   const importFile = async (file: File) => {
     try {
       if (file.size > 5 * 1024 * 1024) throw new Error('Practice backup exceeds 5 MB')
@@ -113,6 +135,8 @@ function PracticeList({ source, repository, cloud, canWrite, canTransfer, canDel
   }, [repository])
 
   const detailRows = transferResult?.rows.filter((row) => row.status === 'CONFLICT' || row.status === 'INVALID' || row.status === 'FAILED') ?? []
+  const publishDetails = publishResult?.rows.filter((row) => !['PUBLISHED', 'ALREADY_CURRENT'].includes(row.status)) ?? []
+  const cutover = publishResult?.dryRun ? inspectQ250Cutover(publishResult) : null
   return <div className="source-panel">
     <div className="source-panel-heading">
       <div><strong>{source === 'cloud' ? 'Cloud' : 'Local'} Practice drafts</strong><span>No automatic synchronization or publishing.</span></div>
@@ -122,15 +146,18 @@ function PracticeList({ source, repository, cloud, canWrite, canTransfer, canDel
           <button className="button button--secondary" disabled={transferring} onClick={() => input.current?.click()}><Upload size={15} /> Import</button>
           {canTransfer && <button className="button button--secondary" disabled={transferring} onClick={() => void transferAll()}><CloudUpload size={15} /> {transferring ? 'Transferring…' : 'Transfer all to Cloud'}</button>}
         </>}
+        {source === 'cloud' && canPublish && <><button className="button button--secondary" disabled={publishing} onClick={() => void bulkPublish(false)}>Bulk publish dry run</button><button className="button button--secondary" disabled={publishing || !cutover?.canProceed} title={!cutover?.canProceed ? 'Run a successful Q250 dry run first' : undefined} onClick={() => void bulkPublish(true)}><Send size={15} /> {publishing && publishApply ? 'Publishing…' : 'Publish all ready drafts'}</button></>}
         {canWrite && <ButtonLink to={`/practice/${source}/new`} icon="plus">Create Practice question</ButtonLink>}
       </div>
     </div>
     {transferring && progress && <div className="persistence-message">Transferring Practice drafts… {progress.processed} / {progress.total}</div>}
+    {publishing && publishProgress && <div className="persistence-message">{publishApply ? 'Publishing' : 'Inspecting'} Practice drafts… {publishProgress.processed} / {publishProgress.total}</div>}
     {transferResult && <div className="persistence-message" role="status">
       <strong>{transferResult.rows.length === 0 ? 'No Local Practice drafts to transfer' : 'Cloud transfer complete'}</strong>
       <div>{transferResult.rows.length} processed · {transferResult.counts.CREATED} created · {transferResult.counts.UNCHANGED} unchanged · {transferResult.counts.CONFLICT} conflicts · {transferResult.counts.INVALID} invalid · {transferResult.counts.FAILED} failed</div>
       {detailRows.length > 0 && <details><summary>Show {detailRows.length} conflict/failure details</summary><ul>{detailRows.map((row) => <li key={`${row.contentId}-${row.status}`}><strong>{row.status}</strong>: {row.title} ({row.contentId}{row.legacyId ? ` · ${row.legacyId}` : ''}){row.reason ? ` — ${row.reason}` : ''}</li>)}</ul></details>}
     </div>}
+    {publishResult && <div className="persistence-message" role="status"><strong>{publishResult.dryRun ? 'Bulk publish readiness' : 'Bulk publication complete'}</strong><div>{publishResult.rows.length} processed · {publishResult.counts.PUBLISHED} {publishResult.dryRun ? 'ready' : 'published'} · {publishResult.counts.ALREADY_CURRENT} already current · {publishResult.counts.NOT_READY} not ready · {publishResult.counts.CONFLICT} conflicts · {publishResult.counts.FAILED} failed · {publishResult.counts.SKIPPED} skipped</div>{cutover && <div>Q250 cutover: {cutover.canProceed ? 'ready' : 'blocked'} · {cutover.missingProvenanceIds.length} missing provenance IDs · {cutover.duplicateProvenanceIds.length} duplicate provenance IDs · expected final V2 count {cutover.expectedFinalV2Count}</div>}{publishDetails.length > 0 && <details><summary>Show {publishDetails.length} blocked details</summary><ul>{publishDetails.map((row) => <li key={`${row.contentId}-${row.status}`}><strong>{row.status}</strong>: {row.title} ({row.contentId}{row.legacyId ? ` · ${row.legacyId}` : ''}){row.reason ? ` — ${row.reason}` : ''}</li>)}</ul></details>}</div>}
     {error && <div className="persistence-message conflict">{error}</div>}
     {loading ? <div className="draft-list-loading">Loading…</div> : items.length === 0 ? <div className="empty-state"><BookOpen /><h3>No {source} Practice drafts</h3></div> : <div className="draft-table-wrap"><table className="draft-table"><thead><tr><th>Question</th><th>Updated</th><th>Revision</th><th>Source</th><th>Actions</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td><strong>{item.title}</strong><span>/{item.slug}</span></td><td>{new Date(item.lastSavedAt).toLocaleString()}</td><td>r{item.revision}</td><td><span className={source === 'cloud' ? 'cloud-badge' : 'local-badge'}>{source}</span></td><td><div className="row-actions"><Link to={`/practice/${source}/${item.id}/edit`}><Pencil size={15} /></Link>{source === 'local' && <><button title="Export" onClick={async () => { const record = await repository.get(item.id); if (!record) return; const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' })); const anchor = document.createElement('a'); anchor.href = url; anchor.download = `practice-${item.slug}-r${item.revision}.json`; anchor.click(); URL.revokeObjectURL(url) }}><Download size={15} /></button><button title="Duplicate" onClick={() => void duplicate(item)}><BookCopy size={15} /></button></>}{canDelete && <button onClick={() => { if (confirm(`Delete ${source} draft “${item.title}”?`)) void repository.delete(item.id, item.revision).then(refresh).catch((cause: Error) => setError(cause.message)) }}><Trash2 size={15} /></button>}</div></td></tr>)}</tbody></table></div>}
   </div>
