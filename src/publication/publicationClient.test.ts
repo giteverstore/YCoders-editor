@@ -47,6 +47,16 @@ describe('PublicationApiClient', () => {
     const request = vi.fn<typeof fetch>().mockRejectedValue(new TypeError('lost response')), client = new PublicationApiClient(async () => 'token', '/api', request)
     await expect(client.publish(preparation().contentId, preparation(), '30000000-0000-4000-8000-000000000001')).rejects.toMatchObject({ code: 'NETWORK_UNCERTAIN' })
   })
+  it('refreshes authentication once after 401', async () => {
+    const token=vi.fn(async(force=false)=>force?'fresh':'stale'), request=vi.fn<typeof fetch>().mockResolvedValueOnce(new Response(JSON.stringify({ok:false,error:{code:'AUTHENTICATION_REQUIRED',message:'expired'}}),{status:401})).mockResolvedValueOnce(new Response(JSON.stringify({ok:true,data:preparation()}),{status:200}))
+    await expect(new PublicationApiClient(token,'/api',request).prepare(preparation().contentId,3)).resolves.toMatchObject({draftRevision:3})
+    expect(token.mock.calls).toEqual([[false],[true]]);expect(request).toHaveBeenCalledTimes(2)
+  })
+  it('fails after one authentication refresh when 401 persists', async () => {
+    const token=vi.fn(async(force=false)=>force?'fresh':'stale'), unauthorized=()=>new Response(JSON.stringify({ok:false,error:{code:'AUTHENTICATION_REQUIRED',message:'expired'}}),{status:401}),request=vi.fn<typeof fetch>().mockImplementation(async()=>unauthorized())
+    await expect(new PublicationApiClient(token,'/api',request).prepare(preparation().contentId,3)).rejects.toMatchObject({status:401})
+    expect(token.mock.calls).toEqual([[false],[true]]);expect(request).toHaveBeenCalledTimes(2)
+  })
   it.each([['CONFIRMATION_STALE', true], ['POINTER_CONFLICT', true], ['ASSET_HASH_CHANGED', true], ['PERMISSION_DENIED', false]])('maps %s restart behavior', (code, restart) => { const error = new PublicationApiError(409, code, publicationErrorMessage(code, 'fallback')); expect(error.requiresRestart).toBe(restart) })
   it('preserves domain findings supplied by preparation', () => { const findings = [
     { domain: 'practice', severity: 'warning', path: '$.content.verification', code: 'practice.numeric-tolerance-not-supported', explanation: 'Tolerance gap', requiredAction: 'Review', evidence: 'requires-learner-implementation' },
