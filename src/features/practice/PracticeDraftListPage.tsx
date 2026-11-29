@@ -1,4 +1,4 @@
-import { BookCopy, BookOpen, Download, Pencil, Trash2, Upload } from 'lucide-react'
+import { BookCopy, BookOpen, CloudUpload, Download, Pencil, Trash2, Upload } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/authContext'
@@ -7,10 +7,131 @@ import { ButtonLink } from '../../components/ui/ButtonLink'
 import { CloudPracticeDraftRepository } from '../../cloud/cloudPracticeDraftRepository'
 import { V2DraftApiClient } from '../../cloud/draftApiClient'
 import { cloudReadiness } from '../../cloud/cloudReadiness'
-import { practiceDraftRepository } from '../../drafts/indexedDbPracticeDraftRepository'
-import type { DraftRepository, DraftSummary } from '../../drafts/draft.types'
 import type { PracticeDocument } from '../../content/core/envelope'
+import type { DraftRepository, DraftSummary } from '../../drafts/draft.types'
+import { practiceDraftRepository } from '../../drafts/indexedDbPracticeDraftRepository'
+import { transferLocalPracticeDrafts, type PracticeTransferResult } from '../../drafts/practiceDraftTransfer'
 import { importQ250Drafts, parsePracticeImportValue } from '../../q250PracticeImporter'
 
-export function PracticeDraftListPage() { const [source, setSource] = useState<'cloud' | 'local'>('cloud'); const auth = useAuth(); const cloud = useMemo(() => new CloudPracticeDraftRepository(new V2DraftApiClient(auth.getIdToken)), [auth.getIdToken]); return <section className="page-stack"><div className="page-heading"><div><p className="eyebrow">Structured problem authoring</p><h2>Practice</h2><p>Local and cloud questions are separate until explicitly transferred.</p></div></div><div className="draft-source-tabs"><button className={source === 'cloud' ? 'active' : ''} onClick={() => setSource('cloud')}>Cloud Drafts</button><button className={source === 'local' ? 'active' : ''} onClick={() => setSource('local')}>Local Drafts</button></div>{source === 'cloud' && !cloudReadiness.enabled ? <div className="persistence-message conflict">{cloudReadiness.reason}</div> : <PracticeList source={source} repository={source === 'cloud' ? cloud : practiceDraftRepository} canWrite={source === 'local' || Boolean(auth.role && hasPermission(auth.role, 'draft:write'))} canDelete={source === 'local' || Boolean(auth.role && hasPermission(auth.role, 'draft:delete'))} />}</section> }
-function PracticeList({ source, repository, canWrite, canDelete }: { source: 'local' | 'cloud'; repository: DraftRepository<PracticeDocument>; canWrite: boolean; canDelete: boolean }) { const [items, setItems] = useState<DraftSummary[]>([]); const [error, setError] = useState<string | null>(null); const [loading, setLoading] = useState(true); const input = useRef<HTMLInputElement>(null); const refresh = async () => { setLoading(true); try { setItems(await repository.list()); setError(null) } catch (e) { setError(e instanceof Error ? e.message : 'Unable to load Practice drafts') } finally { setLoading(false) } }; const duplicate = async (item: DraftSummary) => { const record = await repository.get(item.id); if (!record) return; const document = structuredClone(record.document); document.id = crypto.randomUUID(); document.title += ' — Copy'; document.slug = `${document.slug}-copy-${document.id.slice(0, 8)}`.slice(0, 120); await repository.create(document); await refresh() }; const importFile = async (file: File) => { try { if (file.size > 5 * 1024 * 1024) throw new Error('Practice backup exceeds 5 MB'); const parsed = parsePracticeImportValue(JSON.parse(await file.text())); if (parsed.kind === 'q250-bundle') { if (source !== 'local') throw new Error('Q250 bundles must first be imported into local Editor drafts'); if (!confirm(`Import ${parsed.bundle.drafts.length} private Practice drafts? Existing IDs will never be overwritten.`)) return; const result = await importQ250Drafts(parsed.bundle, repository, { apply: true }); const processed = result.rows.length; await refresh(); setError(`Q250 import complete — ${processed} records processed: ${result.counts.CREATED} created, ${result.counts.UNCHANGED} unchanged, ${result.counts.CONFLICT} conflicts, ${result.counts.INVALID} invalid, ${result.counts.FAILED} failed.`); return } const document = structuredClone(parsed.draft.document); if (await repository.get(document.id)) { if (!confirm('That local ID exists. Import as an independent copy?')) return; document.id = crypto.randomUUID() } await repository.create(document); await refresh() } catch (e) { setError(e instanceof Error ? e.message : 'Invalid Practice backup') } }; useEffect(() => { let active = true; repository.list().then((rows) => { if (active) setItems(rows) }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : 'Unable to load drafts') }).finally(() => { if (active) setLoading(false) }); return () => { active = false } }, [repository]); return <div className="source-panel"><div className="source-panel-heading"><div><strong>{source === 'cloud' ? 'Cloud' : 'Local'} Practice drafts</strong><span>No automatic synchronization or publishing.</span></div><div className="heading-actions">{source === 'local' && <><input ref={input} className="sr-only" type="file" accept=".json,application/json" onChange={(e) => { const file = e.target.files?.[0]; if (file) void importFile(file); e.target.value = '' }} /><button className="button button--secondary" onClick={() => input.current?.click()}><Upload size={15} /> Import</button></>}{canWrite && <ButtonLink to={`/practice/${source}/new`} icon="plus">Create Practice question</ButtonLink>}</div></div>{error && <div className="persistence-message conflict">{error}</div>}{loading ? <div className="draft-list-loading">Loading…</div> : items.length === 0 ? <div className="empty-state"><BookOpen /><h3>No {source} Practice drafts</h3></div> : <div className="draft-table-wrap"><table className="draft-table"><thead><tr><th>Question</th><th>Updated</th><th>Revision</th><th>Source</th><th>Actions</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td><strong>{item.title}</strong><span>/{item.slug}</span></td><td>{new Date(item.lastSavedAt).toLocaleString()}</td><td>r{item.revision}</td><td><span className={source === 'cloud' ? 'cloud-badge' : 'local-badge'}>{source}</span></td><td><div className="row-actions"><Link to={`/practice/${source}/${item.id}/edit`}><Pencil size={15} /></Link>{source === 'local' && <><button title="Export" onClick={async () => { const record = await repository.get(item.id); if (!record) return; const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = `practice-${item.slug}-r${item.revision}.json`; a.click(); URL.revokeObjectURL(url) }}><Download size={15} /></button><button title="Duplicate" onClick={() => void duplicate(item)}><BookCopy size={15} /></button></>}{canDelete && <button onClick={() => { if (confirm(`Delete ${source} draft “${item.title}”?`)) void repository.delete(item.id, item.revision).then(refresh).catch((e) => setError(e.message)) }}><Trash2 size={15} /></button>}</div></td></tr>)}</tbody></table></div>}</div> }
+export function PracticeDraftListPage() {
+  const [source, setSource] = useState<'cloud' | 'local'>('cloud')
+  const auth = useAuth()
+  const cloud = useMemo(() => new CloudPracticeDraftRepository(new V2DraftApiClient(auth.getIdToken)), [auth.getIdToken])
+  const canWriteCloud = Boolean(auth.role && hasPermission(auth.role, 'draft:write'))
+  return <section className="page-stack">
+    <div className="page-heading"><div><p className="eyebrow">Structured problem authoring</p><h2>Practice</h2><p>Local and cloud questions are separate until explicitly transferred.</p></div></div>
+    <div className="draft-source-tabs"><button className={source === 'cloud' ? 'active' : ''} onClick={() => setSource('cloud')}>Cloud Drafts</button><button className={source === 'local' ? 'active' : ''} onClick={() => setSource('local')}>Local Drafts</button></div>
+    {source === 'cloud' && !cloudReadiness.enabled
+      ? <div className="persistence-message conflict">{cloudReadiness.reason}</div>
+      : <PracticeList source={source} repository={source === 'cloud' ? cloud : practiceDraftRepository} cloud={cloud} canWrite={source === 'local' || canWriteCloud} canTransfer={cloudReadiness.enabled && canWriteCloud} canDelete={source === 'local' || Boolean(auth.role && hasPermission(auth.role, 'draft:delete'))} />}
+  </section>
+}
+
+function PracticeList({ source, repository, cloud, canWrite, canTransfer, canDelete }: {
+  source: 'local' | 'cloud'
+  repository: DraftRepository<PracticeDocument>
+  cloud: DraftRepository<PracticeDocument>
+  canWrite: boolean
+  canTransfer: boolean
+  canDelete: boolean
+}) {
+  const [items, setItems] = useState<DraftSummary[]>([])
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [transferring, setTransferring] = useState(false)
+  const [progress, setProgress] = useState<{ processed: number; total: number } | null>(null)
+  const [transferResult, setTransferResult] = useState<PracticeTransferResult | null>(null)
+  const input = useRef<HTMLInputElement>(null)
+
+  const refresh = async () => {
+    setLoading(true)
+    try { setItems(await repository.list()); setError(null) }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to load Practice drafts') }
+    finally { setLoading(false) }
+  }
+
+  const duplicate = async (item: DraftSummary) => {
+    const record = await repository.get(item.id)
+    if (!record) return
+    const document = structuredClone(record.document)
+    document.id = crypto.randomUUID()
+    document.title += ' — Copy'
+    document.slug = `${document.slug}-copy-${document.id.slice(0, 8)}`.slice(0, 120)
+    await repository.create(document)
+    await refresh()
+  }
+
+  const transferAll = async () => {
+    if (items.length === 0) {
+      setTransferResult({ rows: [], counts: { CREATED: 0, UNCHANGED: 0, CONFLICT: 0, INVALID: 0, FAILED: 0 } })
+      return
+    }
+    if (!confirm(`Transfer ${items.length} Local Practice drafts to Cloud?\n\nExisting identical drafts will be skipped.\nConflicting Cloud drafts will not be overwritten.`)) return
+    setTransferring(true)
+    setTransferResult(null)
+    setError(null)
+    setProgress({ processed: 0, total: items.length })
+    try {
+      const result = await transferLocalPracticeDrafts(practiceDraftRepository, cloud, ({ processed, total }) => setProgress({ processed, total }))
+      setTransferResult(result)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Unable to transfer Practice drafts')
+    } finally {
+      setTransferring(false)
+    }
+  }
+
+  const importFile = async (file: File) => {
+    try {
+      if (file.size > 5 * 1024 * 1024) throw new Error('Practice backup exceeds 5 MB')
+      const parsed = parsePracticeImportValue(JSON.parse(await file.text()))
+      if (parsed.kind === 'q250-bundle') {
+        if (source !== 'local') throw new Error('Q250 bundles must first be imported into local Editor drafts')
+        if (!confirm(`Import ${parsed.bundle.drafts.length} private Practice drafts? Existing IDs will never be overwritten.`)) return
+        const result = await importQ250Drafts(parsed.bundle, repository, { apply: true })
+        const processed = result.rows.length
+        await refresh()
+        setError(`Q250 import complete — ${processed} records processed: ${result.counts.CREATED} created, ${result.counts.UNCHANGED} unchanged, ${result.counts.CONFLICT} conflicts, ${result.counts.INVALID} invalid, ${result.counts.FAILED} failed.`)
+        return
+      }
+      const document = structuredClone(parsed.draft.document)
+      if (await repository.get(document.id)) {
+        if (!confirm('That local ID exists. Import as an independent copy?')) return
+        document.id = crypto.randomUUID()
+      }
+      await repository.create(document)
+      await refresh()
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Invalid Practice backup')
+    }
+  }
+
+  useEffect(() => {
+    let active = true
+    repository.list().then((rows) => { if (active) setItems(rows) }).catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : 'Unable to load drafts') }).finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [repository])
+
+  const detailRows = transferResult?.rows.filter((row) => row.status === 'CONFLICT' || row.status === 'INVALID' || row.status === 'FAILED') ?? []
+  return <div className="source-panel">
+    <div className="source-panel-heading">
+      <div><strong>{source === 'cloud' ? 'Cloud' : 'Local'} Practice drafts</strong><span>No automatic synchronization or publishing.</span></div>
+      <div className="heading-actions">
+        {source === 'local' && <>
+          <input ref={input} className="sr-only" type="file" accept=".json,application/json" onChange={(event) => { const file = event.target.files?.[0]; if (file) void importFile(file); event.target.value = '' }} />
+          <button className="button button--secondary" disabled={transferring} onClick={() => input.current?.click()}><Upload size={15} /> Import</button>
+          {canTransfer && <button className="button button--secondary" disabled={transferring} onClick={() => void transferAll()}><CloudUpload size={15} /> {transferring ? 'Transferring…' : 'Transfer all to Cloud'}</button>}
+        </>}
+        {canWrite && <ButtonLink to={`/practice/${source}/new`} icon="plus">Create Practice question</ButtonLink>}
+      </div>
+    </div>
+    {transferring && progress && <div className="persistence-message">Transferring Practice drafts… {progress.processed} / {progress.total}</div>}
+    {transferResult && <div className="persistence-message" role="status">
+      <strong>{transferResult.rows.length === 0 ? 'No Local Practice drafts to transfer' : 'Cloud transfer complete'}</strong>
+      <div>{transferResult.rows.length} processed · {transferResult.counts.CREATED} created · {transferResult.counts.UNCHANGED} unchanged · {transferResult.counts.CONFLICT} conflicts · {transferResult.counts.INVALID} invalid · {transferResult.counts.FAILED} failed</div>
+      {detailRows.length > 0 && <details><summary>Show {detailRows.length} conflict/failure details</summary><ul>{detailRows.map((row) => <li key={`${row.contentId}-${row.status}`}><strong>{row.status}</strong>: {row.title} ({row.contentId}{row.legacyId ? ` · ${row.legacyId}` : ''}){row.reason ? ` — ${row.reason}` : ''}</li>)}</ul></details>}
+    </div>}
+    {error && <div className="persistence-message conflict">{error}</div>}
+    {loading ? <div className="draft-list-loading">Loading…</div> : items.length === 0 ? <div className="empty-state"><BookOpen /><h3>No {source} Practice drafts</h3></div> : <div className="draft-table-wrap"><table className="draft-table"><thead><tr><th>Question</th><th>Updated</th><th>Revision</th><th>Source</th><th>Actions</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td><strong>{item.title}</strong><span>/{item.slug}</span></td><td>{new Date(item.lastSavedAt).toLocaleString()}</td><td>r{item.revision}</td><td><span className={source === 'cloud' ? 'cloud-badge' : 'local-badge'}>{source}</span></td><td><div className="row-actions"><Link to={`/practice/${source}/${item.id}/edit`}><Pencil size={15} /></Link>{source === 'local' && <><button title="Export" onClick={async () => { const record = await repository.get(item.id); if (!record) return; const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' })); const anchor = document.createElement('a'); anchor.href = url; anchor.download = `practice-${item.slug}-r${item.revision}.json`; anchor.click(); URL.revokeObjectURL(url) }}><Download size={15} /></button><button title="Duplicate" onClick={() => void duplicate(item)}><BookCopy size={15} /></button></>}{canDelete && <button onClick={() => { if (confirm(`Delete ${source} draft “${item.title}”?`)) void repository.delete(item.id, item.revision).then(refresh).catch((cause: Error) => setError(cause.message)) }}><Trash2 size={15} /></button>}</div></td></tr>)}</tbody></table></div>}
+  </div>
+}
