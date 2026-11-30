@@ -2,11 +2,12 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 
 import { runGatewayCourseDeliveryHandler } from './vercelGatewayCourseDeliveryHandler.js'
 import { runGatewayPracticeDeliveryHandler } from './vercelGatewayPracticeDeliveryHandler.js'
+import { runGatewayProjectDeliveryHandler } from './vercelGatewayProjectDeliveryHandler.js'
 
 type GatewayHandler = typeof runGatewayCourseDeliveryHandler
-type GatewayHandlers = { courses: GatewayHandler; practice: GatewayHandler }
+type GatewayHandlers = { courses: GatewayHandler; practice: GatewayHandler; projects: GatewayHandler }
 
-export async function runV2GatewayRouter(request: VercelRequest, response: VercelResponse, handlers: GatewayHandler | GatewayHandlers = { courses: runGatewayCourseDeliveryHandler, practice: runGatewayPracticeDeliveryHandler }): Promise<void> {
+export async function runV2GatewayRouter(request: VercelRequest, response: VercelResponse, handlers: GatewayHandler | GatewayHandlers = { courses: runGatewayCourseDeliveryHandler, practice: runGatewayPracticeDeliveryHandler, projects: runGatewayProjectDeliveryHandler }): Promise<void> {
   let path = pathSegments(request)
   const publicRoute = path?.[0] === 'api' && path[1] === 'v2' && path[2] === 'gateway'
   const internalRoute = path?.[0] === 'api' && path[1] === 'internal-v2-gateway'
@@ -17,7 +18,7 @@ export async function runV2GatewayRouter(request: VercelRequest, response: Verce
     request.url = `/api/v2/gateway/${gatewayPath}`
   }
   const offset = publicRoute ? 3 : internalRoute ? 2 : -1
-  if (!path || offset < 0 || !['courses', 'practice'].includes(path[offset] ?? '')) return notFound(response)
+  if (!path || offset < 0 || !['courses', 'practice', 'projects'].includes(path[offset] ?? '')) return notFound(response)
   const handler = typeof handlers === 'function' ? handlers : handlers[path[offset] as keyof GatewayHandlers]
   if (internalRoute && !gatewayPath) request.url = request.url?.replace(/^\/api\/internal-v2-gateway/, '/api/v2/gateway')
   if (path[offset] === 'courses' && path.length === offset + 1) return runDelivery(request, response, handler, 'catalog')

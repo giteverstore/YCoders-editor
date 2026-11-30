@@ -12,6 +12,7 @@ import { PublicationBackend } from './publicationBackend.js'
 import { CourseDeliveryService } from './courseDelivery.js'
 import { createFirebaseBackendWifAuthClient, createFirebaseBackendWifCredential, resolveFirebaseBackendWifConfig } from './firebaseBackendCredential.js'
 import { PracticeDeliveryService } from './practiceDelivery.js'
+import { ProjectDeliveryService } from './projectDelivery.js'
 
 export function assertSafeAdminEnvironment(environment: NodeJS.ProcessEnv = process.env): void {
   const production = environment.VERCEL_ENV === 'production'
@@ -76,4 +77,10 @@ export function getPracticeDeliveryServerDependencies() {
   const publication = getPublicationServerDependencies()
   const resources = firebaseResources()
   return { verifier: publication.verifier, service: new PracticeDeliveryService(resources.firestore, resources.bucket) }
+}
+
+export function getProjectDeliveryServerDependencies() {
+  const publication = getPublicationServerDependencies()
+  const resources = firebaseResources()
+  return { verifier: publication.verifier, service: new ProjectDeliveryService(resources.firestore, resources.bucket) }
 }

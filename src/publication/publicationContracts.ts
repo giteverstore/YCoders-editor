@@ -115,7 +115,16 @@ export function validatePublicationCompatibility(document: ContentDocument, opti
     }
   }
   if (domain === 'challenge') { if (document.content.rewards.points !== 20) findings.push(issue(domain, 'warning', '$.content.rewards.points', 'challenge.reward-incompatible', 'Current learner assignments require a fixed 20-coin reward.', 'Map to the approved reward contract or defer learner delivery.', 'confirmed-by-inspected-source')); findings.push(issue(domain, 'warning', '$.content.rewards', 'challenge.streak-contract-missing', 'V2 does not represent the required streak increment of one.', 'Add an explicit compatibility contract before assignment integration.', 'requires-learner-implementation')) }
-  if (domain === 'project') { findings.push(issue(domain, 'warning', '$.content.starterWorkspace', 'project.runtime-missing', 'No explicit learner runtime identifier exists.', 'Add an explicit runtime contract; do not infer it from language.', 'requires-learner-implementation'), issue(domain, 'warning', '$.content.starterWorkspace', 'project.entrypoint-missing', 'No explicit Project entrypoint exists.', 'Add an entrypoint field or lossless derivation rule.', 'requires-learner-implementation'), issue(domain, 'warning', '$.content.checkpoints.*.tasks.*.validators', 'project.validator-id-missing', 'Project validators lack stable IDs.', 'Add stable validator identities.', 'requires-learner-implementation')) }
+  if (domain === 'project') {
+    const contract = document.content.learnerContract
+    if (!contract) findings.push(issue(domain, 'error', '$.content.learnerContract', 'project.runtime-contract-missing', 'No explicit learner runtime contract exists.', 'Add one runtime and entrypoint per supported language.', 'requires-learner-implementation'))
+    else {
+      const validatorPaths = document.content.checkpoints.flatMap((checkpoint, ci) => checkpoint.tasks.flatMap((task, ti) => task.validators.map((_, vi) => `checkpoints.${ci}.tasks.${ti}.validators.${vi}`))).concat(document.content.validation.validators.map((_, vi) => `validation.validators.${vi}`))
+      if (validatorPaths.some((path) => !contract.validatorIds[path])) findings.push(issue(domain, 'error', '$.content.learnerContract.validatorIds', 'project.validator-id-missing', 'A Project validator lacks a stable ID.', 'Add a stable validator identity for every validator path.', 'requires-learner-implementation'))
+      const validators = document.content.checkpoints.flatMap((checkpoint) => checkpoint.tasks.flatMap((task) => task.validators)).concat(document.content.validation.validators)
+      if (validators.some(({ kind }) => kind !== 'file-exists' && kind !== 'file-contains')) findings.push(issue(domain, 'error', '$.content.validation.validators', 'project.validator-not-client-safe', 'A Project validator cannot be delivered safely to the browser.', 'Use a public declarative file validator or keep the validator server-side.', 'requires-learner-implementation'))
+    }
+  }
   const errors = findings.some((item) => item.severity === 'error'), learnerGaps = findings.some((item) => item.evidence === 'requires-learner-implementation')
   return { schemaValid: parsed.success, storageReady: parsed.success && !errors, learnerRuntimeCompatible: parsed.success && !errors && !learnerGaps, learnerIntegrationReady: false, findings }
 }

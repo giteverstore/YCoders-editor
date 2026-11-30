@@ -126,6 +126,9 @@ describe('consolidated V2 gateway router', () => {
     ['/api/v2/gateway/practice/practice-1', 'active', { contentId: 'practice-1' }],
     ['/api/v2/gateway/practice/practice-1/versions/7', 'version', { contentId: 'practice-1', version: '7' }],
     ['/api/v2/gateway/practice/practice-1/versions/7/assets/a-1', 'asset', { contentId: 'practice-1', version: '7', assetId: 'a-1' }],
+    ['/api/v2/gateway/projects/project-1', 'active', { contentId: 'project-1' }],
+    ['/api/v2/gateway/projects/project-1/versions/7', 'version', { contentId: 'project-1', version: '7' }],
+    ['/api/v2/gateway/projects/project-1/versions/7/assets/a-1', 'asset', { contentId: 'project-1', version: '7', assetId: 'a-1' }],
   ] as const)('preserves service-auth route %s', async (url, kind, query) => {
     const handler = vi.fn(async () => undefined)
     const req = request(url)

@@ -166,9 +166,12 @@ describe('final publication contracts', () => {
     expect(corrected.storageReady).toBe(true)
     expect(corrected.findings.filter(({ code }) => code.startsWith('course.') || code.startsWith('quiz.') || code.startsWith('exercise.'))).toEqual([])
   })
-  it('reports Challenge and Project compatibility gaps', () => {
+  it('reports Challenge gaps and accepts an explicit Project delivery contract', () => {
     expect(validatePublicationCompatibility(validChallengeDocument).findings.map(({ code }) => code)).toEqual(expect.arrayContaining(['challenge.reward-incompatible', 'challenge.streak-contract-missing']))
-    expect(validatePublicationCompatibility(validProjectDocument).findings.map(({ code }) => code)).toEqual(expect.arrayContaining(['project.runtime-missing', 'project.entrypoint-missing', 'project.validator-id-missing']))
+    expect(validatePublicationCompatibility(validProjectDocument).findings.filter(({ code }) => code.startsWith('project.'))).toEqual([])
+    const missing = structuredClone(validProjectDocument)
+    delete (missing.content as { learnerContract?: unknown }).learnerContract
+    expect(validatePublicationCompatibility(missing).findings.map(({ code }) => code)).toContain('project.runtime-contract-missing')
   })
   it('blocks removal of learner-referenced stable IDs', () => {
     const next = structuredClone(validCourseDocument)

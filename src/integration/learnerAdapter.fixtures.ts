@@ -25,9 +25,8 @@ export const challengeRewardMismatchFixture = (() => { const value = clone(chall
 export const challengeInvalidDateFixture = (() => { const value = clone(challengeCompatibleFixture); value.document.content.scheduledDate = '2026-02-30'; return value })()
 export const challengeUnsupportedVerificationFixture = (() => { const value = clone(challengeCompatibleFixture); value.learnerContract.challenge!.comparison = 'semantic' as never; return value })()
 
-const projectContract = { runtime: 'nodejs-22', entrypoint: 'src/main.ts', validatorIds: { 'checkpoints.0.tasks.0.validators.0': 'validator-task-file', 'validation.validators.0': 'validator-final-tests' } }
-export const projectCompatibleFixture = { ...source(clone(validProjectDocument) as ProjectDocument, 7), learnerContract: { project: projectContract } }
-export const projectMissingRuntimeFixture = (() => { const value = clone(projectCompatibleFixture); value.learnerContract.project = { ...value.learnerContract.project, runtime: undefined } as never; return value })()
-export const projectMissingEntrypointFixture = (() => { const value = clone(projectCompatibleFixture); value.learnerContract.project = { ...value.learnerContract.project, entrypoint: undefined } as never; return value })()
-export const projectMissingValidatorIdFixture = (() => { const value = clone(projectCompatibleFixture); value.learnerContract.project = { ...value.learnerContract.project, validatorIds: { 'checkpoints.0.tasks.0.validators.0': 'validator-task-file' } } as never; return value })()
+export const projectCompatibleFixture = source(clone(validProjectDocument) as ProjectDocument, 7)
+export const projectMissingRuntimeFixture = (() => { const value = clone(projectCompatibleFixture); delete value.document.content.learnerContract; return value })()
+export const projectMissingEntrypointFixture = (() => { const value = clone(projectCompatibleFixture); value.document.content.learnerContract!.runtimes[0].entrypoint = 'src/missing.ts'; return value })()
+export const projectMissingValidatorIdFixture = (() => { const value = clone(projectCompatibleFixture); value.document.content.learnerContract!.validatorIds = { 'checkpoints.0.tasks.0.validators.0': 'validator-task-file' }; return value })()
 export const wrongNamespaceFixture = { ...courseDirectFixture, identity: { ...courseDirectFixture.identity, namespace: 'legacy' } as PublicationIdentity }

@@ -12,6 +12,10 @@ const validatorSchema = z.discriminatedUnion('kind', [
 
 const projectTaskSchema = z.object({ id: uuidSchema, title: z.string().min(1).max(200), instructions: domainBlocksSchema('project'), hints: z.array(hintSchema).max(20), validators: z.array(validatorSchema).min(1).max(50) }).strict()
 const checkpointSchema = z.object({ id: uuidSchema, title: z.string().min(1).max(200), description: domainBlocksSchema('project'), tasks: z.array(projectTaskSchema).min(1).max(100) }).strict()
+const projectLearnerContractSchema = z.object({
+  runtimes: z.array(z.object({ languageId: z.string().regex(/^[a-z][a-z0-9-]*$/), runtimeId: z.string().regex(/^[a-z][a-z0-9-]*$/), entrypoint: z.string().min(1).max(500).refine((path) => !path.includes('..')) }).strict()).min(1).max(20),
+  validatorIds: z.record(z.string().min(1).max(300), z.string().regex(/^[a-z][a-z0-9-]*$/)),
+}).strict()
 
 export const projectContentSchema = z.object({
   difficulty: difficultySchema,
@@ -23,6 +27,7 @@ export const projectContentSchema = z.object({
   checkpoints: z.array(checkpointSchema).min(1).max(100),
   completionCriteria: z.array(z.string().min(1).max(500)).min(1).max(50),
   validation: z.object({ validators: z.array(validatorSchema).min(1).max(100), requireAll: z.boolean() }).strict(),
+  learnerContract: projectLearnerContractSchema.optional(),
 }).strict().superRefine((value, context) => {
   const entities: Array<{ id: string }> = []
   value.checkpoints.forEach((checkpoint) => entities.push(checkpoint, ...checkpoint.tasks))
@@ -30,6 +35,11 @@ export const projectContentSchema = z.object({
   if (new Set(ids).size !== ids.length) context.addIssue({ code: 'custom', path: ['checkpoints'], message: 'Checkpoint and task IDs must be unique' })
   const supported = new Set(value.languages.supported.map((language) => language.id))
   value.starterWorkspace.files.forEach((file, index) => { if (!supported.has(file.languageId)) context.addIssue({ code: 'custom', path: ['starterWorkspace', 'files', index, 'languageId'], message: 'Language is not configured' }) })
+  if (value.learnerContract) {
+    const runtimeLanguages = value.learnerContract.runtimes.map(({ languageId }) => languageId)
+    if (new Set(runtimeLanguages).size !== runtimeLanguages.length || runtimeLanguages.length !== supported.size || runtimeLanguages.some((languageId) => !supported.has(languageId))) context.addIssue({ code: 'custom', path: ['learnerContract', 'runtimes'], message: 'Every supported language requires exactly one learner runtime contract' })
+    value.learnerContract.runtimes.forEach((runtime, index) => { if (!value.starterWorkspace.files.some((file) => file.path === runtime.entrypoint && file.languageId === runtime.languageId)) context.addIssue({ code: 'custom', path: ['learnerContract', 'runtimes', index, 'entrypoint'], message: 'Runtime entrypoint must reference a starter workspace file for its language' }) })
+  }
 })
 
 export type ProjectContent = z.infer<typeof projectContentSchema>
