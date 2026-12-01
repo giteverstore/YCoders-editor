@@ -13,8 +13,9 @@ const validatorSchema = z.discriminatedUnion('kind', [
 const projectTaskSchema = z.object({ id: uuidSchema, title: z.string().min(1).max(200), instructions: domainBlocksSchema('project'), hints: z.array(hintSchema).max(20), validators: z.array(validatorSchema).min(1).max(50) }).strict()
 const checkpointSchema = z.object({ id: uuidSchema, title: z.string().min(1).max(200), description: domainBlocksSchema('project'), tasks: z.array(projectTaskSchema).min(1).max(100) }).strict()
 const javaMainClassSchema = z.string().regex(/^(?:[A-Za-z_$][A-Za-z0-9_$]*)(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*$/)
+const projectCapabilitiesSchema = z.object({ multiFile: z.boolean().optional(), filesystem: z.boolean().optional(), generatedFiles: z.boolean().optional(), network: z.boolean().optional(), packages: z.boolean().optional(), database: z.boolean().optional(), interactiveInput: z.boolean().optional() }).strict()
 const projectLearnerContractSchema = z.object({
-  runtimes: z.array(z.object({ languageId: z.string().regex(/^[a-z][a-z0-9-]*$/), runtimeId: z.string().regex(/^[a-z][a-z0-9-]*$/), entrypoint: z.string().min(1).max(500).refine((path) => !path.includes('..')), mainClass: javaMainClassSchema.optional() }).strict()).min(1).max(20),
+  runtimes: z.array(z.object({ languageId: z.string().regex(/^[a-z][a-z0-9-]*$/), runtimeId: z.string().regex(/^[a-z][a-z0-9-]*$/), entrypoint: z.string().min(1).max(500).refine((path) => !path.includes('..')), mainClass: javaMainClassSchema.optional(), capabilityRequirements: projectCapabilitiesSchema.optional() }).strict()).min(1).max(20),
   validatorIds: z.record(z.string().min(1).max(300), z.string().regex(/^[a-z][a-z0-9-]*$/)),
 }).strict()
 
