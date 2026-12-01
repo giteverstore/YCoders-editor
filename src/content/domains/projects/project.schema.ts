@@ -23,7 +23,7 @@ export const projectContentSchema = z.object({
   learningObjectives: z.array(z.string().min(1).max(500)).min(1).max(50),
   languages: languageConfigurationSchema,
   projectMetadata: z.object({ topics: z.array(z.string().max(80)).max(30), estimatedMinutes: z.number().int().positive().max(100_000) }).strict(),
-  starterWorkspace: z.object({ files: z.array(z.object({ path: z.string().min(1).max(500).refine((path) => !path.includes('..')), languageId: z.string().min(1), content: z.string().max(100_000) }).strict()).max(200), code: codeByLanguageSchema }).strict(),
+  starterWorkspace: z.object({ files: z.array(z.object({ path: z.string().min(1).max(500).refine((path) => !path.includes('..')), languageId: z.string().min(1), content: z.string().max(350_000), encoding: z.enum(['utf-8', 'base64']).optional(), mimeType: z.enum(['image/png', 'image/jpeg', 'image/gif', 'image/svg+xml', 'image/webp', 'font/woff', 'font/woff2', 'application/json']).optional() }).strict()).max(200), code: codeByLanguageSchema }).strict(),
   instructions: domainBlocksSchema('project'),
   checkpoints: z.array(checkpointSchema).min(1).max(100),
   completionCriteria: z.array(z.string().min(1).max(500)).min(1).max(50),
@@ -36,6 +36,14 @@ export const projectContentSchema = z.object({
   if (new Set(ids).size !== ids.length) context.addIssue({ code: 'custom', path: ['checkpoints'], message: 'Checkpoint and task IDs must be unique' })
   const supported = new Set(value.languages.supported.map((language) => language.id))
   value.starterWorkspace.files.forEach((file, index) => { if (!supported.has(file.languageId)) context.addIssue({ code: 'custom', path: ['starterWorkspace', 'files', index, 'languageId'], message: 'Language is not configured' }) })
+  value.starterWorkspace.files.forEach((file, index) => {
+    if (file.encoding !== 'base64') return
+    const encoded = file.content.replace(/\s/g, '')
+    if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded)) context.addIssue({ code: 'custom', path: ['starterWorkspace', 'files', index, 'content'], message: 'Binary Project assets require valid base64 content' })
+    if (!file.mimeType) context.addIssue({ code: 'custom', path: ['starterWorkspace', 'files', index, 'mimeType'], message: 'Binary Project assets require an allowed MIME type' })
+    const bytes = Math.max(0, (encoded.length * 3) / 4 - (encoded.endsWith('==') ? 2 : encoded.endsWith('=') ? 1 : 0))
+    if (bytes > 256 * 1024) context.addIssue({ code: 'custom', path: ['starterWorkspace', 'files', index, 'content'], message: 'Binary Project assets must not exceed 256 KiB' })
+  })
   if (value.learnerContract) {
     const runtimeLanguages = value.learnerContract.runtimes.map(({ languageId }) => languageId)
     if (new Set(runtimeLanguages).size !== runtimeLanguages.length || runtimeLanguages.length !== supported.size || runtimeLanguages.some((languageId) => !supported.has(languageId))) context.addIssue({ code: 'custom', path: ['learnerContract', 'runtimes'], message: 'Every supported language requires exactly one learner runtime contract' })
