@@ -12,8 +12,9 @@ const validatorSchema = z.discriminatedUnion('kind', [
 
 const projectTaskSchema = z.object({ id: uuidSchema, title: z.string().min(1).max(200), instructions: domainBlocksSchema('project'), hints: z.array(hintSchema).max(20), validators: z.array(validatorSchema).min(1).max(50) }).strict()
 const checkpointSchema = z.object({ id: uuidSchema, title: z.string().min(1).max(200), description: domainBlocksSchema('project'), tasks: z.array(projectTaskSchema).min(1).max(100) }).strict()
+const javaMainClassSchema = z.string().regex(/^(?:[A-Za-z_$][A-Za-z0-9_$]*)(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*$/)
 const projectLearnerContractSchema = z.object({
-  runtimes: z.array(z.object({ languageId: z.string().regex(/^[a-z][a-z0-9-]*$/), runtimeId: z.string().regex(/^[a-z][a-z0-9-]*$/), entrypoint: z.string().min(1).max(500).refine((path) => !path.includes('..')) }).strict()).min(1).max(20),
+  runtimes: z.array(z.object({ languageId: z.string().regex(/^[a-z][a-z0-9-]*$/), runtimeId: z.string().regex(/^[a-z][a-z0-9-]*$/), entrypoint: z.string().min(1).max(500).refine((path) => !path.includes('..')), mainClass: javaMainClassSchema.optional() }).strict()).min(1).max(20),
   validatorIds: z.record(z.string().min(1).max(300), z.string().regex(/^[a-z][a-z0-9-]*$/)),
 }).strict()
 
@@ -38,7 +39,10 @@ export const projectContentSchema = z.object({
   if (value.learnerContract) {
     const runtimeLanguages = value.learnerContract.runtimes.map(({ languageId }) => languageId)
     if (new Set(runtimeLanguages).size !== runtimeLanguages.length || runtimeLanguages.length !== supported.size || runtimeLanguages.some((languageId) => !supported.has(languageId))) context.addIssue({ code: 'custom', path: ['learnerContract', 'runtimes'], message: 'Every supported language requires exactly one learner runtime contract' })
-    value.learnerContract.runtimes.forEach((runtime, index) => { if (!value.starterWorkspace.files.some((file) => file.path === runtime.entrypoint && file.languageId === runtime.languageId)) context.addIssue({ code: 'custom', path: ['learnerContract', 'runtimes', index, 'entrypoint'], message: 'Runtime entrypoint must reference a starter workspace file for its language' }) })
+    value.learnerContract.runtimes.forEach((runtime, index) => {
+      if (!value.starterWorkspace.files.some((file) => file.path === runtime.entrypoint && file.languageId === runtime.languageId)) context.addIssue({ code: 'custom', path: ['learnerContract', 'runtimes', index, 'entrypoint'], message: 'Runtime entrypoint must reference a starter workspace file for its language' })
+      if (runtime.languageId === 'java' && !runtime.mainClass) context.addIssue({ code: 'custom', path: ['learnerContract', 'runtimes', index, 'mainClass'], message: 'Java Project runtimes require an explicit mainClass' })
+    })
   }
 })
 
